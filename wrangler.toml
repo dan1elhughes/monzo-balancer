@@ -9,7 +9,7 @@ binding = "DB"
 database_name = "monzo-balancer"
 database_id = "6abc45d1-f74c-4968-8450-e1b784d5c231"
 
-# Cron trigger: Run every hour to check for expiring tokens
+# Cron trigger: Run every hour to check access and rebalance from the current balance
 [triggers]
 crons = ["0 * * * *"]
 

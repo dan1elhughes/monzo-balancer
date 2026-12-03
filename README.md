@@ -16,6 +16,7 @@ A Cloudflare Worker that automatically maintains a target balance in your Monzo 
    - **Deposits excess funds** into your chosen pot if your balance goes above the target
    - **Withdraws funds** from the pot if your balance drops below the target
    - **Logs all activity** for transparency and debugging
+4. Every hour, the Worker also compares the live balance with the target and corrects any drift, for example when a transaction settles for a different amount
 
 ## Features
 

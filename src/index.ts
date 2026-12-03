@@ -5,6 +5,7 @@ import { registerSetupRoutes } from "./routes/setup";
 import { registerWebhookRoutes } from "./routes/webhook";
 import { registerRefreshRoutes } from "./routes/refresh";
 import { handleScheduledTokenRefresh } from "./scheduled/token-refresh";
+import { handleScheduledRebalance } from "./scheduled/rebalance";
 
 const app = new Hono<{ Bindings: Env }>();
 
@@ -20,5 +21,8 @@ app.notFound((c) => c.text("Not Found", 404));
 // Export the Hono app as the default export for HTTP requests
 export default {
 	fetch: app.fetch,
-	scheduled: handleScheduledTokenRefresh,
+	async scheduled(event: ScheduledEvent, env: Env, ctx: ExecutionContext) {
+		await handleScheduledTokenRefresh(event, env, ctx);
+		await handleScheduledRebalance(env);
+	},
 };
